@@ -95,7 +95,7 @@ done_topics :-
 
 :-  init_topics.
 :-  listen(http(post_server_start), 
-    thread_create((init_topics, init_topics, init_topics), _, [at_exit(done_topics)])).
+    thread_create(init_topics, _, [at_exit(done_topics)])).
 
 % Render R result
 mathml:math_hook(r(Expr), Res) :-

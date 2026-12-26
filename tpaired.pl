@@ -235,7 +235,7 @@ hint(indep, Col, F)
 expert(tratio, stage(1), X, Y, 
         [step(expert, tratio_indep, [T0, S_T0, N, EOT, S_EOT])]) :-
     X = indep(T0, S_T0, N, EOT, S_EOT, N),
-    P = denote(s2p, var_pool(S_T0^2, N, S_EOT^2, N), "the pooled variance"),
+    P = denote(s2p, var_pool(S_T0^2, N, S_EOT^2, N), "with ~m denoting the pooled variance"),
     Y = tstat(dfrac(T0 - EOT, sqrt(P * (1/N + 1/N)))).
 
 feedback(tratio_indep, [_T0, _S_T0, _N, _EOT, _S_EOT], Col, F)
@@ -245,7 +245,7 @@ feedback(tratio_indep, [_T0, _S_T0, _N, _EOT, _S_EOT], Col, F)
         ].
 
 hint(tratio_indep, Col, F)
- => P = denote(s2p, var_pool(s_t0^2, n, s_eot^2, n), "the pooled variance"),
+ => P = denote(s2p, var_pool(s_t0^2, n, s_eot^2, n), "with ~m denoting the pooled variance"),
     F = [ "The ", \nowrap([\mmlm(Col, t), "-ratio"]), " for ",
           "independent samples ",
           "would be ", \mmlm(Col, [dfrac(t0 - eot, sqrt(P * (1/n + 1/n))), "."]) ].
@@ -458,7 +458,7 @@ hint(sqrt1, Col, F)
 
 % Buggy-Rule: Forget square root around pooled variance
 buggy(tratio, stage(1), X, Y, [step(buggy, sqrt2, [S_T0, S_EOT, N])]) :-
-    P = denote(s2p, var_pool(S_T0^2, N, S_EOT^2, N), "the pooled variance"),
+    P = denote(s2p, var_pool(S_T0^2, N, S_EOT^2, N), "with ~m denoting the pooled variance"),
     X = sqrt(P * (1/N + 1/N)),
     Y = omit_right(sqrt2, (P * (1/N + 1/N))^(1/2)).
 
@@ -651,7 +651,7 @@ hint(tquant, Col, H)
 % Buggy-Rule: Use t-statistic instead of t-quantile
 buggy(cipaired, stage(1), X, Y, [step(buggy, tstat, [D, S_D, N, Mu, Alpha])]) :-
     X = quant(D, Mu, S_D, N, Alpha),
-    T = denote(t, abs(dfrac(D - Mu, S_D / sqrt(N))), mrow(["the observed ", math(mi(t)), "-statistic"])),
+    T = denote(t, abs(dfrac(D - Mu, S_D / sqrt(N))), "with ~m denoting the observed t-statistic"),
     Y = instead(tstat, T, qt(1 - Alpha/2, N - 1)).
 
 feedback(tstat, [_D, _S_D, _N, _Mu, _Alpha], Col, F)
