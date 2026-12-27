@@ -668,7 +668,7 @@ feedback(distractors2, [_Other, Dist], Col, F)
 hint(distractors2, Col, H)
  => start(item(_Outcome, _Cov, _Strata, Other, _Interaction, _Exclude, _Therapy)),
     H = [ "Do not include the distractor variable(s) ", \mmlm(Col, list(+, Other)),
-          "in the statistical model."
+          " in the statistical model."
         ].
 
 % Buggy-Rule
