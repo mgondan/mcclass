@@ -73,21 +73,18 @@ ancova_p <- function(outcome, cov, strata, other, interaction, exclude, Therapy)
   anv[Therapy, "Pr(>F)"]
 }
 
-library(emmeans)
 ancova_ci <- function(outcome, cov, strata, other, interaction, exclude, Therapy)
 {
   formula <- .get_formula(outcome, cov, strata, other, interaction, exclude, Therapy)
   m <- .get_model(formula)
-  emm <- .get_emm(m, formula, Therapy)
-  ci <- confint(emm)$contrasts
-  lower <- ci[1, "lower.CL"]
-  upper <- ci[1, "upper.CL"]
+  ci <- confint(m)
+  lower <- ci["TherapyTAU", 1]
+  upper <- ci["TherapyTAU", 2]
   call("ci", lower, upper)
 }
 
 models <- new.env(hash = TRUE)
 anvs <- new.env(hash = TRUE)
-emms <- new.env(hash = TRUE)
 
 .get_model <- function(formula)
 {
@@ -107,16 +104,6 @@ emms <- new.env(hash = TRUE)
     anvs[[formula]] <- anv
   }
   return(anv)
-}
-
-.get_emm <- function(m, formula, Therapy)
-{
-  emm <- emms[[formula]]
-  if (is.null(emm)) {
-    emm <- emmeans(m, Therapy, contr="trt.vs.ctrl1")
-    emms[[formula]] <- emm
-  }
-  return(emm)
 }
 
 .get_formula <- function(outcome, cov, strata, other, interaction, exclude, Therapy)

@@ -20,7 +20,6 @@ Invoke R, and then
 * `install.packages("WriteXLS")`
 * `install.packages("ggplot2")`
 * `install.packages("svglite")`
-* `install.packages("emmeans")`
 * `install.packages("Rserve")`
 * `install.packages("RSclient")`
 * `quit()`
