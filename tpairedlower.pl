@@ -568,7 +568,7 @@ hint(tquant, Col, H)
 % Buggy-Rule: Use t-statistic instead of t-quantile
 buggy(cipaired, stage(2), X, Y, [step(buggy, tstat, [D, S_D, N, Mu, Alpha])]) :-
     X = quant(D, Mu, S_D, N, Alpha),
-    T = denote(t, dfrac(D - Mu, S_D / sqrt(N)), "with ~m denoting the observed $t$-statistic"),
+    T = denote(t, dfrac(D - Mu, S_D / sqrt(N)), "with ~m denoting the observed ~m-statistic"-[t]),
     Y = instead(tstat, T, qt(Alpha, N - 1)). 
 
 feedback(tstat, [_D, _S_D, _N, _Mu, _Alpha], Col, F)
